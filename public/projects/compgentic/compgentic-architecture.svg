@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 667" width="340" height="667" font-family="Arial,Helvetica,sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Compgentic contact inquiry workflow</title>
+  <desc id="d">A visitor submits the contact form to a Server Action. The server checks that the form is configured, that the trap field is empty, that the fields are valid, whether the same submission is already in progress, and the hourly limit, then calls the Resend API with an idempotency key. Each failed check returns its own message. An accepted email gets a reference; delivery to the business mailbox is not tracked by the site.</desc>
+  <rect width="340" height="667" fill="#fbfbfc"/>
+  <rect x="6" y="12" width="204" height="56" fill="#fff" stroke="#1c1f26" stroke-width="1.5"/>
+  <text x="16" y="31" font-size="13.5" fill="#1c1f26" font-weight="700">Visitor</text>
+  <text x="16" y="47" font-size="11" fill="#5b5f68">Contact form, with or</text>
+  <text x="16" y="62" font-size="11" fill="#5b5f68">without JavaScript</text>
+  <path d="M108 68 v14" stroke="#1c1f26" stroke-width="1.5"/><path d="M103 79 l5 7 5-7z" fill="#1c1f26"/>
+  <rect x="6" y="86" width="204" height="41" fill="#fff" stroke="#1c1f26" stroke-width="1.5"/>
+  <text x="16" y="105" font-size="13.5" fill="#1c1f26" font-weight="700">Server Action</text>
+  <text x="16" y="121" font-size="11" fill="#5b5f68">Runs on the server</text>
+  <path d="M108 127 v14" stroke="#1c1f26" stroke-width="1.5"/><path d="M103 138 l5 7 5-7z" fill="#1c1f26"/>
+  <rect x="6" y="145" width="204" height="41" fill="#fff" stroke="#1c1f26" stroke-width="1.5"/>
+  <text x="16" y="164" font-size="13.5" fill="#1c1f26" font-weight="700">Form switched on?</text>
+  <text x="16" y="180" font-size="11" fill="#5b5f68">Every setting present</text>
+  <path d="M210 165.5 h16" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M223 161.5 l7 4 -7 4z" fill="#b3261e"/>
+  <rect x="232" y="143.5" width="102" height="44" fill="#fbfbfc" stroke="#b3261e"/>
+  <text x="283" y="161.5" font-size="12" fill="#b3261e" font-weight="700" text-anchor="middle">unavailable</text>
+  <text x="283" y="177.5" font-size="10.5" fill="#5b5f68" text-anchor="middle">nothing sent</text>
+  <path d="M108 186 v14" stroke="#1c1f26" stroke-width="1.5"/><path d="M103 197 l5 7 5-7z" fill="#1c1f26"/>
+  <rect x="6" y="204" width="204" height="41" fill="#fff" stroke="#1c1f26" stroke-width="1.5"/>
+  <text x="16" y="223" font-size="13.5" fill="#1c1f26" font-weight="700">Trap field empty?</text>
+  <text x="16" y="239" font-size="11" fill="#5b5f68">Hidden field bots fill in</text>
+  <path d="M210 224.5 h16" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M223 220.5 l7 4 -7 4z" fill="#b3261e"/>
+  <rect x="232" y="202.5" width="102" height="44" fill="#fbfbfc" stroke="#b3261e"/>
+  <text x="283" y="220.5" font-size="12" fill="#b3261e" font-weight="700" text-anchor="middle">rejected</text>
+  <text x="283" y="236.5" font-size="10.5" fill="#5b5f68" text-anchor="middle">can resend</text>
+  <path d="M108 245 v14" stroke="#1c1f26" stroke-width="1.5"/><path d="M103 256 l5 7 5-7z" fill="#1c1f26"/>
+  <rect x="6" y="263" width="204" height="41" fill="#fff" stroke="#1c1f26" stroke-width="1.5"/>
+  <text x="16" y="282" font-size="13.5" fill="#1c1f26" font-weight="700">Fields valid?</text>
+  <text x="16" y="298" font-size="11" fill="#5b5f68">Zod schema on the server</text>
+  <path d="M210 283.5 h16" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M223 279.5 l7 4 -7 4z" fill="#b3261e"/>
+  <rect x="232" y="261.5" width="102" height="44" fill="#fbfbfc" stroke="#b3261e"/>
+  <text x="283" y="279.5" font-size="12" fill="#b3261e" font-weight="700" text-anchor="middle">invalid</text>
+  <text x="283" y="295.5" font-size="10.5" fill="#5b5f68" text-anchor="middle">errors by field</text>
+  <path d="M108 304 v14" stroke="#1c1f26" stroke-width="1.5"/><path d="M103 315 l5 7 5-7z" fill="#1c1f26"/>
+  <rect x="6" y="322" width="204" height="41" fill="#fff" stroke="#1c1f26" stroke-width="1.5"/>
+  <text x="16" y="341" font-size="13.5" fill="#1c1f26" font-weight="700">Already sending?</text>
+  <text x="16" y="357" font-size="11" fill="#5b5f68">Same ID and content</text>
+  <path d="M210 342.5 h16" stroke="#5b5f68" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M223 338.5 l7 4 -7 4z" fill="#5b5f68"/>
+  <rect x="232" y="320.5" width="102" height="44" fill="#fbfbfc" stroke="#5b5f68"/>
+  <text x="283" y="338.5" font-size="12" fill="#5b5f68" font-weight="700" text-anchor="middle">same answer</text>
+  <text x="283" y="354.5" font-size="10.5" fill="#5b5f68" text-anchor="middle">no 2nd email</text>
+  <path d="M108 363 v14" stroke="#1c1f26" stroke-width="1.5"/><path d="M103 374 l5 7 5-7z" fill="#1c1f26"/>
+  <rect x="6" y="381" width="204" height="41" fill="#fff" stroke="#1c1f26" stroke-width="1.5"/>
+  <text x="16" y="400" font-size="13.5" fill="#1c1f26" font-weight="700">Under the limit?</text>
+  <text x="16" y="416" font-size="11" fill="#5b5f68">10 an hour, per sender</text>
+  <path d="M210 401.5 h16" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M223 397.5 l7 4 -7 4z" fill="#b3261e"/>
+  <rect x="232" y="379.5" width="102" height="44" fill="#fbfbfc" stroke="#b3261e"/>
+  <text x="283" y="397.5" font-size="12" fill="#b3261e" font-weight="700" text-anchor="middle">rate limited</text>
+  <text x="283" y="413.5" font-size="10.5" fill="#5b5f68" text-anchor="middle">nothing sent</text>
+  <path d="M108 422 v14" stroke="#1c1f26" stroke-width="1.5"/><path d="M103 433 l5 7 5-7z" fill="#1c1f26"/>
+  <rect x="6" y="440" width="204" height="71" fill="#fff" stroke="#1c1f26" stroke-width="1.5"/>
+  <text x="16" y="459" font-size="13.5" fill="#1c1f26" font-weight="700">Resend API</text>
+  <text x="16" y="475" font-size="11" fill="#5b5f68">Idempotency key</text>
+  <text x="16" y="490" font-size="11" fill="#5b5f68">4 s a try, one retry,</text>
+  <text x="16" y="505" font-size="11" fill="#5b5f68">9 s in total</text>
+  <path d="M210 475.5 h16" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M223 471.5 l7 4 -7 4z" fill="#b3261e"/>
+  <rect x="232" y="453.5" width="102" height="44" fill="#fbfbfc" stroke="#b3261e"/>
+  <text x="283" y="471.5" font-size="12" fill="#b3261e" font-weight="700" text-anchor="middle">failed</text>
+  <text x="283" y="487.5" font-size="10.5" fill="#5b5f68" text-anchor="middle">text is kept</text>
+  <path d="M108 511 v14" stroke="#1c1f26" stroke-width="1.5"/><path d="M103 522 l5 7 5-7z" fill="#1c1f26"/>
+  <rect x="6" y="529" width="204" height="56" fill="#fff" stroke="#1f7a4d" stroke-width="1.5"/>
+  <text x="16" y="548" font-size="13.5" fill="#1c1f26" font-weight="700">Accepted</text>
+  <text x="16" y="564" font-size="11" fill="#5b5f68">Visitor gets a reference.</text>
+  <text x="16" y="579" font-size="11" fill="#5b5f68">Not proof of delivery.</text>
+  <path d="M108 585 v22" stroke="#5b5f68" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M103 604 l5 7 5-7z" fill="#5b5f68"/>
+  <text x="118" y="601" font-size="10.5" fill="#5b5f68">delivery, not tracked by the site</text>
+  <rect x="6" y="611" width="204" height="44" fill="#fbfbfc" stroke="#d5d6d9" stroke-width="1.5"/>
+  <text x="16" y="638" font-size="13.5" fill="#1c1f26" font-weight="700">Business mailbox</text>
+</svg>

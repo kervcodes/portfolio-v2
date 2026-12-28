@@ -14,6 +14,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import { SectionHead, Status, Check, Notice, Arrow } from "@/components/Checklist";
 import { usePageTurn, useTurnKey, opensElsewhere } from "@/lib/motion";
 import { Entry } from "@/lib/sequence";
@@ -93,6 +94,28 @@ const SHIPPED = [
             { label: "Harden for public traffic — graceful fallbacks, structured logging, rate limit", done: true },
         ],
     },
+    {
+        id: "compgentic",
+        name: "Compgentic",
+        description:
+            "The production website for my own software consulting business, aimed at local service companies. I owned the whole delivery: business requirements, customer experience, the contact workflow, transactional email, failure testing, and deployment.",
+        phase: "Shipped · Dec 2026 · Independent project",
+        status: "verified",
+        cta: "Read the case study",
+        liveUrl: "https://compgentic.com/",
+        cover: {
+            src: "/projects/compgentic/compgentic-cover.webp",
+            alt: "The Compgentic homepage shown on a laptop and a phone.",
+        },
+        stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zod", "Resend", "Vitest", "Vercel"],
+        milestones: [
+            { label: "Design and build a responsive customer-facing website", done: true },
+            { label: "Server-side contact workflow with input validation", done: true },
+            { label: "Transactional email through Resend with domain authentication", done: true },
+            { label: "Duplicate-submission protection and rate limiting", done: true },
+            { label: "Test failure paths and deploy to production", done: true },
+        ],
+    },
 ];
 
 // ─── Project card ─────────────────────────────────────────────────────────────
@@ -106,6 +129,9 @@ const ProjectCard = ({ project }) => {
 
     return (
         <Entry as="article">
+            {/* The sheet wraps the link so a card can carry a second link
+                (the live site) without nesting one inside the other. */}
+            <div className={`sheet group hover:border-ink transition-colors ${projectTintClass(project.id)}`}>
             <Link
                 to={to}
                 onClick={(e) => {
@@ -114,8 +140,19 @@ const ProjectCard = ({ project }) => {
                     e.preventDefault();
                     turn(to, project.id);
                 }}
-                className={`sheet block p-5 md:p-6 group hover:border-ink transition-colors ${projectTintClass(project.id)}`}
+                className={`block p-5 md:p-6 ${project.cover ? "lg:grid lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-8 lg:items-start" : ""}`}
             >
+                {project.cover && (
+                    <img
+                        src={project.cover.src}
+                        alt={project.cover.alt}
+                        width="1600"
+                        height="1000"
+                        loading="lazy"
+                        className="w-full h-auto border border-rule mb-4 lg:mb-0 lg:order-last"
+                    />
+                )}
+                <div>
                 <div
                     className="flex flex-wrap items-baseline justify-between gap-3"
                     style={paired ? { viewTransitionName: "project-stamp" } : undefined}
@@ -175,7 +212,22 @@ const ProjectCard = ({ project }) => {
                     {project.cta ?? "View build brief"}
                     <Arrow />
                 </p>
+                </div>
             </Link>
+            {project.liveUrl && (
+                <p className="px-5 pb-5 md:px-6 md:pb-6 -mt-2">
+                    <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="placard inline-flex items-center gap-2 min-h-6 text-ink-muted hover:text-caution-ink transition-colors"
+                    >
+                        Visit live website
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </a>
+                </p>
+            )}
+            </div>
         </Entry>
     );
 };

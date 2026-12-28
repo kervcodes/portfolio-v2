@@ -14,7 +14,7 @@
 //                                project's `stack` array renders once, as
 //                                tags at the bottom of the page.
 //   tabs.architecture.images  — [{ src, alt?, caption? }]
-//   tabs.keyDecisions.items   — [{ title, body }]
+//   tabs.keyDecisions.items   — [{ title, body? , points?: [{ label, text }] }]
 //   tabs.buildLog.entries     — [{ date, text, images? }], newest first.
 //                                images is optional: [{ src, alt?, caption? }],
 //                                rendered under the entry's text. Use it for
@@ -31,6 +31,10 @@
 // CONTENT BLOCK TYPES (used in `tabs.problem.content`):
 //   { type: "heading", text: "..." }
 //   { type: "paragraph", text: "..." }
+//   { type: "list", items: ["..."] }
+//
+// tabs.architecture and tabs.result also accept `content` blocks. A project
+// may set `headline`, `subtitle`, and `description` (meta description).
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const PROJECTS = [
@@ -518,6 +522,195 @@ export const PROJECTS = [
                     "Carry tool-call and tool-result messages into the next turn's model context — held in a gr.State separate from the displayed chat — so a visitor who gives their email and then changes the subject isn't asked for it again.",
                     "Persist unanswered questions somewhere queryable instead of only firing a push notification.",
                     "Confirm the @spaces.GPU decorator is actually needed; if the Space doesn't require ZeroGPU it's requesting an unused allocation per request.",
+                ],
+            },
+        },
+    },
+    {
+        slug: "compgentic",
+        name: "Compgentic",
+        headline: "Compgentic — Building a Reliable Customer Inquiry Workflow",
+        subtitle:
+            "How I took my software consulting business from an initial service offering to a production website with a tested customer inquiry and email delivery workflow.",
+        description:
+            "Case study: the production website for my software consulting business, with a tested contact workflow, transactional email, and failure handling.",
+        status: "verified", // live at compgentic.com since Dec 2026
+        stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Zod", "Resend", "Vitest", "Vercel"],
+        gallery: [
+            {
+                src: "/projects/compgentic/compgentic-desktop.webp",
+                alt: "The Compgentic homepage in a desktop browser, with the headline Technology tailored to your business, built to last.",
+                caption: "The live homepage. One primary action: start a conversation.",
+            },
+            {
+                src: "/projects/compgentic/compgentic-mobile.webp",
+                alt: "Three phone screens of compgentic.com: the homepage, the services section labeled as fictional design concepts, and the contact form.",
+                caption: "On a phone. Example companies on the site are labeled as fictional concepts.",
+            },
+            {
+                src: "/projects/compgentic/compgentic-contact-workflow.webp",
+                alt: "Three states of the contact form with demonstration data: completed, showing two validation errors with everything typed kept, and accepted with a reference number.",
+                caption: "Real form states, captured locally against a fake email provider. Nothing was sent.",
+            },
+        ],
+        // Claims below come from the Compgentic repo (source, tests, docs) as of Dec 2026.
+        tabs: {
+            problem: {
+                content: [
+                    { type: "heading", text: "Overview" },
+                    {
+                        type: "paragraph",
+                        text: "Compgentic is my own software consulting business, aimed at local service companies in Greater Boston. It is not a client engagement. I built its website to give the business a credible home and a dependable way for a potential customer to start a conversation. It has been live at compgentic.com since December 2026.",
+                    },
+                    { type: "heading", text: "The business problem" },
+                    {
+                        type: "list",
+                        items: [
+                            "Look credible as a new business, without inventing customers or results.",
+                            "Explain software services in words a business owner uses.",
+                            "Make it easy to get in touch.",
+                            "Avoid silently losing an inquiry when something fails.",
+                            "Keep infrastructure and running costs in proportion to an early-stage business.",
+                        ],
+                    },
+                    {
+                        type: "paragraph",
+                        text: "These are objectives, not measured outcomes. The site is new and I'm not claiming traffic, leads, or conversion numbers.",
+                    },
+                    { type: "heading", text: "My role" },
+                    {
+                        type: "paragraph",
+                        text: "I owned the whole delivery: business requirements and product decisions, UX and responsive interface design, the frontend, the server-side contact workflow, the Resend integration, domain and email DNS setup, testing, and the production deployment on Vercel.",
+                    },
+                ],
+            },
+            architecture: {
+                images: [
+                    {
+                        src: "/projects/compgentic/compgentic-architecture.svg",
+                        alt: "Contact inquiry workflow. Visitor to Server Action, then checks for configuration, a trap field, field validation, repeat submission, and an hourly limit, then the Resend API. Failed checks return their own message; an accepted email returns a reference, and delivery to the business mailbox is not tracked by the site.",
+                        caption: "The inquiry path as implemented. Dashed branches end the request early.",
+                        narrow: true,
+                    },
+                ],
+                content: [
+                    { type: "heading", text: "Four different things" },
+                    {
+                        type: "list",
+                        items: [
+                            "Submitted: the server received the form. It may still refuse it.",
+                            "Accepted: Resend took the email. This is what the success message means.",
+                            "Delivered: the email reached the mailbox. The site cannot see this, so it never says it.",
+                            "Failed: refused, or not confirmed in time. The visitor is told which, keeps what they typed, and is offered a direct email link.",
+                        ],
+                    },
+                ],
+            },
+            keyDecisions: {
+                items: [
+                    {
+                        title: "Success means the provider accepted it, nothing more",
+                        points: [
+                            { label: "Problem", text: "A thank-you message shown too early turns a failed send into a lost customer." },
+                            { label: "Decision", text: "Show success only after Resend returns an email ID, and word it as submitted, never delivered." },
+                            { label: "Trade-off", text: "Bounces and spam folders are invisible to the site. There is no delivery webhook yet." },
+                            { label: "Verified", text: "Tests for success, refusal, and unreadable responses; browser checks for what the visitor sees." },
+                        ],
+                    },
+                    {
+                        title: "One inquiry, one email",
+                        points: [
+                            { label: "Problem", text: "Double clicks, retries, and lost responses can all send the same message twice." },
+                            { label: "Decision", text: "Build an idempotency key from a submission ID plus a hash of the content, and send it to Resend. Without JavaScript, the server derives the ID from the content and the minute." },
+                            { label: "Why", text: "The provider can drop repeats across server instances, and an edited message still counts as new." },
+                            { label: "Trade-off", text: "Without JavaScript, two clicks that land on different servers on either side of a minute boundary could still send twice. Resend keeps keys for 24 hours." },
+                            { label: "Verified", text: "Unit tests, plus a real double click and two simultaneous posts on the preview deployment, each producing one email." },
+                        ],
+                    },
+                    {
+                        title: "A fixed time budget and one careful retry",
+                        points: [
+                            { label: "Problem", text: "A slow provider can leave a visitor waiting, and a timeout does not say whether the email went out." },
+                            { label: "Decision", text: "Four seconds per attempt, one retry only for temporary failures, nine seconds in total. A timeout is reported as unconfirmed, not as not sent." },
+                            { label: "Why", text: "It stays under common host request limits and honors the provider's Retry-After." },
+                            { label: "Trade-off", text: "No background queue, so a longer outage means the visitor has to try again or email directly." },
+                            { label: "Verified", text: "Mailer tests for timeouts, outages, rate limits, and refusals, and browser checks that typed text survives each one." },
+                        ],
+                    },
+                    {
+                        title: "Layered protection sized to the traffic",
+                        points: [
+                            { label: "Problem", text: "A public endpoint that sends email will attract bots, and the email quota is finite." },
+                            { label: "Decision", text: "A hidden trap field, server-side schema validation, a 100 KB request limit, and ten inquiries an hour per reply address and per network address." },
+                            { label: "Why", text: "No extra service to run. The address comes only from a header the host sets, because visitors can fake forwarding headers." },
+                            { label: "Trade-off", text: "Limits live in each server process's memory, so they reset on restart and are not shared. A host-level rate limit is the next step." },
+                            { label: "Verified", text: "Unit tests for the limiter and header handling; a browser check that the eleventh message is refused." },
+                        ],
+                    },
+                    {
+                        title: "No database: the inbox is the record",
+                        points: [
+                            { label: "Problem", text: "An earlier design stored inquiries in Supabase, which meant schema, retention, and access rules to maintain." },
+                            { label: "Decision", text: "Send email only. One person reads and answers every inquiry, from the mailbox." },
+                            { label: "Why", text: "Less to operate and less personal data held. Resend's free plan covered the expected volume (100 emails a day when checked in December 2026)." },
+                            { label: "Trade-off", text: "No inquiry status or history beyond email. I would revisit this when more than one person handles inquiries." },
+                        ],
+                    },
+                ],
+            },
+            buildLog: {
+                entries: [
+                    {
+                        date: "Dec 2026 · Challenge",
+                        text: "The first send was refused with HTTP 403. Root cause: the sending domain was not verified yet. The mailbox and Resend also needed their DNS records to coexist, and only one of the registrar's mail modes allowed both. I fixed the records and checked them against the nameservers and public resolvers. Resend then reported the test and form emails as delivered, and I confirmed the direct tests arrived in the mailboxes.",
+                    },
+                    {
+                        date: "Dec 2026 · Challenge",
+                        text: "The hosting project still held the previous site's contact settings, so a deploy could have switched the new form on with old credentials and addresses. I renamed the switch, made the form stay off unless every setting is valid, and added a test that the old switch is ignored.",
+                    },
+                    {
+                        date: "Dec 2026 · Challenge",
+                        text: "Testing the form locally must never send real email. Development uses a fake provider that replaces only the network call, so validation, limits, retries, and repeats run the real code. A production build cannot turn it on, which I checked in the compiled output.",
+                    },
+                    {
+                        date: "Dec 2026",
+                        text: "Released in stages: a preview deployment with its own settings, form and layout tests there, then production, the domain switch, and finally search indexing.",
+                    },
+                ],
+            },
+            result: {
+                liveUrl: "https://compgentic.com/",
+                content: [
+                    { type: "heading", text: "What shipped" },
+                    {
+                        type: "list",
+                        items: [
+                            "A responsive production website on its own domain.",
+                            "A contact workflow with validation, repeat protection, rate limiting, and explicit failure states.",
+                            "Transactional email through Resend on an authenticated sending domain (SPF, DKIM, DMARC in monitoring mode).",
+                        ],
+                    },
+                    { type: "heading", text: "Verification" },
+                    {
+                        type: "list",
+                        items: [
+                            "271 of 271 unit and component tests passing; lint, type check, and production build clean.",
+                            "219 of 219 scripted browser checks against a local production build with a fake provider: responsive widths from 320 to 1920px, keyboard navigation, form states, the hourly limit, and use without JavaScript.",
+                            "On the preview deployment: a real email round trip with fictional details, one email for a double click, and no sideways scrolling at 320, 390, and 768px.",
+                            "Not yet covered: a formal accessibility audit, screen reader testing, real phones, Safari, and Firefox.",
+                        ],
+                    },
+                    { type: "heading", text: "What I learned" },
+                    {
+                        type: "paragraph",
+                        text: "A contact form looks like an afternoon of work until you ask what the visitor sees when the provider is down. For a small business, a false success message is worse than an honest error, because nobody finds out the lead was lost. The integration also wasn't done when the code worked: it was done when DNS, domain verification, and settings on the host had been checked in the real environment. I chose the simplest design that fails visibly, and wrote down where it stops being enough.",
+                    },
+                ],
+                improvements: [
+                    "Add a rate limit at the host, shared across server instances.",
+                    "Alert on failed sends and record delivery and bounce events with a webhook.",
+                    "Tighten DMARC from monitoring to quarantine once the reports are clean.",
+                    "Run a screen reader, real-device, and cross-browser accessibility pass.",
                 ],
             },
         },

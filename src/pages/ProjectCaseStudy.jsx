@@ -75,6 +75,7 @@ export const ProjectCaseStudy = () => {
     if (!project) return <Shell><NotFoundPage /></Shell>;
 
     const description =
+        project.description ??
         project.tabs.problem?.content?.find((b) => b.type === "paragraph")
             ?.text ?? `${project.name} — a build brief by Kervintz Noel.`;
 
@@ -99,8 +100,13 @@ export const ProjectCaseStudy = () => {
                         className="mt-4 text-3xl md:text-5xl font-bold text-ink leading-[1.05] tracking-[-0.02em]"
                         style={paired ? { viewTransitionName: "project-title" } : undefined}
                     >
-                        {project.name}
+                        {project.headline ?? project.name}
                     </h1>
+                    {project.subtitle && (
+                        <p className="text-body mt-4 text-ink-muted max-w-[62ch]">
+                            {project.subtitle}
+                        </p>
+                    )}
                 </header>
 
                 {(project.video || project.gallery?.length > 0) && (

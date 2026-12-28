@@ -24,6 +24,9 @@ export const TAG_GLOSSARY = {
     Expo: "Toolchain and runtime that simplifies building and shipping React Native apps.",
     Electron: "Framework for building cross-platform desktop apps with a Node.js backend and a web-based UI.",
     Recharts: "Charting library for React, used for dashboard-style data visualization.",
+    Zod: "TypeScript library that validates incoming data against a schema.",
+    Vitest: "Test runner for JavaScript and TypeScript projects.",
+    Resend: "Email API for sending transactional messages from an application.",
 
     // ── Backend / data / language ──────────────────────────────────────────
     "Node.js": "JavaScript runtime used for servers, tooling, and build pipelines.",

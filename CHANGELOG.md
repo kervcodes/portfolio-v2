@@ -4,6 +4,17 @@ Notable changes to the portfolio, newest first. This site deploys
 continuously, so entries are grouped by the date they landed on `master`
 rather than by release version.
 
+## 2026-12-27
+
+- **Compgentic added as the third shipped project**, with a case study at
+  `/projects/compgentic`: screenshots, a contact-workflow diagram, key
+  decisions, challenges, and verification results. Case studies can now set
+  `headline`, `subtitle`, and `description`, use `list` blocks and labelled
+  decision `points`, and add prose under the architecture and result tabs.
+  A project card can carry a `cover` image and a `liveUrl`.
+  (`src/data/projects.js`, `src/sections/Learning.jsx`,
+  `src/components/ProjectTabs.jsx`, `public/projects/compgentic/`)
+
 ## 2026-11-23
 
 - **Repositioned the title from AI Solutions Engineer to Software

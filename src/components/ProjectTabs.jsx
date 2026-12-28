@@ -19,6 +19,16 @@ export const ContentBlock = ({ block }) => {
                     {block.text}
                 </h3>
             );
+        case "list":
+            return (
+                <ul className="mb-6 space-y-2 list-disc pl-5">
+                    {block.items.map((item) => (
+                        <li key={item} className="text-body text-ink-muted">
+                            {item}
+                        </li>
+                    ))}
+                </ul>
+            );
         default:
             return null;
     }
@@ -63,15 +73,23 @@ const ArchitecturePanel = ({ project }) => {
                     <img
                         src={img.src}
                         alt={img.alt ?? `${project.name} architecture diagram`}
-                        className="w-full h-auto border border-rule"
+                        // `narrow` is for tall diagrams drawn to stay legible on a phone.
+                        className={`w-full h-auto border border-rule ${img.narrow ? "max-w-md mx-auto" : ""}`}
                     />
                     {img.caption && (
-                        <figcaption className="mt-2 text-sm text-ink-faint">
+                        <figcaption className={`mt-2 text-sm text-ink-faint ${img.narrow ? "max-w-md mx-auto" : ""}`}>
                             {img.caption}
                         </figcaption>
                     )}
                 </figure>
             ))}
+            {project.tabs.architecture.content && (
+                <div>
+                    {project.tabs.architecture.content.map((block, i) => (
+                        <ContentBlock key={i} block={block} />
+                    ))}
+                </div>
+            )}
         </div>
     );
 };
@@ -86,9 +104,21 @@ const KeyDecisionsPanel = ({ project }) => {
             {items.map((d) => (
                 <li key={d.title}>
                     <p className="font-bold text-ink">{d.title}</p>
-                    <p className="text-body mt-1.5 text-ink-muted">
-                        {d.body}
-                    </p>
+                    {d.body && (
+                        <p className="text-body mt-1.5 text-ink-muted">
+                            {d.body}
+                        </p>
+                    )}
+                    {d.points && (
+                        <dl className="mt-1.5 space-y-1">
+                            {d.points.map((point) => (
+                                <div key={point.label} className="text-body text-ink-muted">
+                                    <dt className="inline font-bold text-ink">{point.label}: </dt>
+                                    <dd className="inline">{point.text}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    )}
                 </li>
             ))}
         </ul>
@@ -146,6 +176,7 @@ const ResultPanel = ({ project }) => {
     const result = project.tabs?.result ?? {};
     const improvements = result.improvements ?? [];
     const roadmap = result.roadmap ?? [];
+    const content = result.content ?? [];
     const hasResult =
         result.liveUrl ||
         result.githubUrl ||
@@ -183,6 +214,13 @@ const ResultPanel = ({ project }) => {
                             Live
                         </a>
                     )}
+                </div>
+            )}
+            {content.length > 0 && (
+                <div>
+                    {content.map((block, i) => (
+                        <ContentBlock key={i} block={block} />
+                    ))}
                 </div>
             )}
             {roadmap.length > 0 && (

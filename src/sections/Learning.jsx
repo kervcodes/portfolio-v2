@@ -15,7 +15,7 @@
 
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { SectionHead, Status, Check, Notice, Arrow } from "@/components/Checklist";
+import { SectionHead, Status, Check, Arrow } from "@/components/Checklist";
 import { usePageTurn, useTurnKey, opensElsewhere } from "@/lib/motion";
 import { Entry } from "@/lib/sequence";
 import { tagBorderClass } from "@/lib/tagColors";
@@ -241,11 +241,6 @@ export const Learning = () => {
                 title="Projects"
                 lede="What I've shipped, and what I'm building now."
             />
-
-            <Notice kind="caution" label="Building in public" className="mt-10">
-                The shipped projects below are live. The rest are unfinished — a
-                running record of work as it's built.
-            </Notice>
 
             {/* ── Shipped ── */}
             <div className="mt-10">
